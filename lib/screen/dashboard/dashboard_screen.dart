@@ -684,7 +684,7 @@ class _FlightResultScreenState extends State<FlightResultScreen> {
         throw Exception(bookingResponse['message'] ?? 'Gagal membuat booking');
       }
 
-      final bookingId = bookingResponse['data']['bookingId'];
+      final bookingId = bookingResponse['data']['id'];
       final totalPrice = pricePerSeat * selectedSeats.length;
 
       if (!mounted) return;

@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../config/database');
+const ApiHelpers = require('../utils/apiHelpers');
 
 // ==========================================
 // GET ALL PAYMENTS
@@ -8,10 +9,7 @@ const db = require('../config/database');
 router.get('/', async (req, res) => {
     try {
         const [payments] = await db.query('SELECT * FROM payments ORDER BY created_at DESC');
-        res.json({
-            success: true,
-            data: payments
-        });
+        res.json(ApiHelpers.successResponse(payments, 'Payments fetched successfully'));
     } catch (error) {
         console.error('[Payments] Get all error:', error.message);
         res.status(500).json({
@@ -36,10 +34,7 @@ router.get('/:id', async (req, res) => {
             });
         }
 
-        res.json({
-            success: true,
-            data: payments[0]
-        });
+        res.json(ApiHelpers.successResponse(payments[0], 'Payment fetched successfully'));
     } catch (error) {
         console.error('[Payments] Get by ID error:', error.message);
         res.status(500).json({

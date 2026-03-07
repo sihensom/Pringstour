@@ -55,10 +55,10 @@ class PassengerService {
     String? seatNumber,
   }) async {
     return await ApiService.post('/passengers', {
-      'booking_id': bookingId,
-      'full_name': fullName,
+      'bookingId': bookingId,
+      'fullName': fullName,
       'location': location,
-      'seat_number': seatNumber,
+      'seatNumber': seatNumber,
     });
   }
 
@@ -68,7 +68,7 @@ class PassengerService {
     required List<Map<String, dynamic>> passengers,
   }) async {
     return await ApiService.post('/passengers/bulk', {
-      'booking_id': bookingId,
+      'bookingId': bookingId,
       'passengers': passengers,
     });
   }
@@ -89,17 +89,17 @@ class PaymentService {
     required String paymentMethod,
   }) async {
     return await ApiService.post('/payments', {
-      'booking_id': bookingId,
+      'bookingId': bookingId,
       'amount': amount,
-      'payment_method': paymentMethod,
+      'paymentMethod': paymentMethod,
     });
   }
 
   /// Update status pembayaran
   static Future<Map<String, dynamic>> updatePaymentStatus(
       int id, String status) async {
-    return await ApiService.put('/payments/$id/status', {
-      'payment_status': status,
+    return await ApiService.put('/payments/\$id/status', {
+      'status': status,
     });
   }
 }

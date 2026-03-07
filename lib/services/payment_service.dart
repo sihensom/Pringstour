@@ -19,12 +19,12 @@ class PaymentService {
 
   /// Get payment by ID
   static Future<Map<String, dynamic>> getPaymentById(int paymentId) async {
-    return await ApiService.get('/payments/$paymentId');
+    return await ApiService.get('/payments/' + paymentId.toString());
   }
 
   /// Get payment by booking ID
   static Future<Map<String, dynamic>> getPaymentByBooking(int bookingId) async {
-    return await ApiService.get('/payments/booking/$bookingId');
+    return await ApiService.get('/payments/booking/' + bookingId.toString());
   }
 
   /// Update payment status
@@ -32,8 +32,8 @@ class PaymentService {
     required int paymentId,
     required String status,
   }) async {
-    return await ApiService.put('/payments/$paymentId/status', {
-      'payment_status': status,
+    return await ApiService.put('/payments/' + paymentId.toString() + '/status', {
+      'status': status,
     });
   }
 }

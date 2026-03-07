@@ -1,21 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:http/http.dart' as http;
+import 'package:pringstour/config/api_config.dart';
 
 /// API Service untuk komunikasi dengan backend Node.js
 class ApiService {
-  // ============================================================
-  // ⚠️ KONFIGURASI API - NGROK MODE
-  // ============================================================
-  // Menggunakan ngrok untuk expose localhost ke internet
-  // Update URL ini jika ngrok di-restart (dapat URL baru)
-  // ============================================================
-  static const String ngrokUrl = 'b5cb-36-71-167-0.ngrok-free.app';
   static const Duration timeout = Duration(seconds: 30);
 
   static String get baseUrl {
-    // Menggunakan HTTPS dari ngrok
-    return 'https://$ngrokUrl/api';
+    return ApiConfig.baseUrl;
   }
 
   /// GET request

@@ -1,11 +1,16 @@
 /**
  * ============================================
- * 🌱 SEED SCRIPT - PringsTour Flight Database
+ * ⚠️  DEPRECATED SEED SCRIPT - PringsTour Flight Database
  * ============================================
- * Generates 7 months of flight data from TODAY
- * with seats for every flight.
+ * ❗ THIS FILE IS DEPRECATED AND WILL BE REMOVED IN FUTURE VERSIONS
+ * ❗ Please use migration.sql and seat_seeder.sql instead for database setup
  * 
- * Run: node seed.js
+ * Generates 7 months of flight data from TODAY with seats for every flight.
+ * 
+ * ⚠️  WARNING: Running this script may cause data inconsistency
+ * ⚠️  Use migration system instead for production environments
+ * 
+ * Run: node seed.js (NOT RECOMMENDED FOR PRODUCTION)
  * ============================================
  */
 
